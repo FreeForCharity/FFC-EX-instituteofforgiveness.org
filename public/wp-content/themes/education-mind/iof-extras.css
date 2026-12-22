@@ -164,3 +164,15 @@
     width: 48%;
   }
 }
+
+/* Types and prices, which the order form's menu showed on WordPress. */
+.iof-options {
+  width: auto;
+  min-width: 260px;
+  margin: 0 0 20px;
+}
+.iof-options th,
+.iof-options td {
+  padding: 8px 12px;
+  text-align: left;
+}
