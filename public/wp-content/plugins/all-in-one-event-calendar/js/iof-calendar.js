@@ -143,11 +143,15 @@
   }
   function readHash() {
     var h = location.hash.slice(1);
-    var m = /^(agenda|day|month|week)-(\d{4}-\d\d-\d\d)/.exec(h);
-    if (m && !isNaN(parse(m[2]))) { state.view = m[1]; state.date = m[2]; }
+    var m = /^([a-z]+)-(\d{4})-(\d\d)-(\d\d)/.exec(h);
+    if (m) {
+      Object.keys(VIEWS).forEach(function (v) { if (v === m[1]) state.view = v; });
+      state.date = iso(new Date(+m[2], +m[3] - 1, +m[4]));
+    }
     var c = /cat-(\d+)$/.exec(h);
-    state.cat = c && CATS[c[1]] ? +c[1] : 0;
-    if (c && !m) { state.view = 'agenda'; }
+    state.cat = 0;
+    Object.keys(CATS).forEach(function (k) { if (c && k === c[1]) state.cat = +k; });
+    if (c && !m) state.view = 'agenda';
   }
 
   function chip(e) {
