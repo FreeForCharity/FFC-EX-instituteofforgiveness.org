@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Institute of Forgiveness//Events//EN
+X-WR-CALNAME:Institute of Forgiveness
+BEGIN:VEVENT
+UID:event-13101@instituteofforgiveness.org
+DTSTAMP:20210823T180712Z
+DTSTART:20200229T210000Z
+DTEND:20200229T230000Z
+SUMMARY:Justice Summit
+LOCATION:Richmond City Justice Center\, 1701 Fairfield Way\, Richmond\
+ , VA 23223
+URL:https://instituteofforgiveness.org/event/justice-summit/
+END:VEVENT
+END:VCALENDAR
