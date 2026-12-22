@@ -302,4 +302,10 @@ button.ai1ec-btn:active {
     padding: 1px 2px;
     font-size: 9px;
   }
+  .ai1ec-month-view .ai1ec-event-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
 }
