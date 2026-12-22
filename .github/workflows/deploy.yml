@@ -62,11 +62,21 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Determine base path
+        id: basepath
+        # With public/CNAME the site is served at the root of its own domain.
+        # Without it, GitHub Pages serves it under /<repo-name>/.
+        run: |
+          if [ -s public/CNAME ]; then
+            echo "value=" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build with Next.js
         run: pnpm run build
         env:
-          # Empty basePath: deploys to custom domain at root.
-          NEXT_PUBLIC_BASE_PATH: ''
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.basepath.outputs.value }}
 
       - name: Upload artifact for Pages
         uses: actions/upload-pages-artifact@v4
