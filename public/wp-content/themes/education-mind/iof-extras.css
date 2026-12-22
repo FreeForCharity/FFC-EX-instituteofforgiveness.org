@@ -82,6 +82,11 @@
   width: 33%;
   margin: 0 0 17px;
   padding-right: 20px;
+  opacity: 0.8;
+}
+.iof-related-post:hover,
+.iof-related-post:focus-within {
+  opacity: 1;
 }
 .iof-related-post img {
   display: block;
@@ -138,16 +143,21 @@
     display: none;
   }
 }
-/* The live shop page shows two products a row at every width: its phone
-   styles apply on desktop too. Its category pages do not do this. */
+/* On live, the shop page and the product pages keep their phone layout, two
+   products a row, at every width. Its category pages do not. */
 @media only screen and (min-width: 769px) {
-  .woocommerce-shop .woocommerce.columns-5 ul.products li.product {
+  .woocommerce-shop .woocommerce.columns-5 ul.products li.product,
+  .single-product.woocommerce ul.products[class*='columns-'] li.product {
     float: left;
     clear: both;
     margin-right: 0;
   }
-  .woocommerce-shop .woocommerce.columns-5 ul.products li.product:nth-child(2n) {
+  .woocommerce-shop .woocommerce.columns-5 ul.products li.product:nth-child(2n),
+  .single-product.woocommerce ul.products[class*='columns-'] li.product:nth-child(2n) {
     float: right;
     clear: none !important;
+  }
+  .single-product.woocommerce ul.products[class*='columns-'] li.product {
+    width: 48%;
   }
 }
