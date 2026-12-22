@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Institute of Forgiveness//Events//EN
+X-WR-CALNAME:Institute of Forgiveness
+BEGIN:VEVENT
+UID:event-14288@instituteofforgiveness.org
+DTSTAMP:20210823T180712Z
+DTSTART;VALUE=DATE:20201121
+DTEND;VALUE=DATE:20201130
+SUMMARY:Closed for Thanksgiving Holiday
+LOCATION:Institute of Forgiveness\, 2317 Westwood Ave. #209-C\, Richmo
+ nd\, VA 23230
+URL:https://instituteofforgiveness.org/event/closed-for-thanksgiving-h
+ oliday/
+END:VEVENT
+END:VCALENDAR
