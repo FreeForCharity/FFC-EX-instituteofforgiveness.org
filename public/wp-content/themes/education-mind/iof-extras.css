@@ -138,3 +138,16 @@
     display: none;
   }
 }
+/* The live shop page shows two products a row at every width: its phone
+   styles apply on desktop too. Its category pages do not do this. */
+@media only screen and (min-width: 769px) {
+  .woocommerce-shop .woocommerce.columns-5 ul.products li.product {
+    float: left;
+    clear: both;
+    margin-right: 0;
+  }
+  .woocommerce-shop .woocommerce.columns-5 ul.products li.product:nth-child(2n) {
+    float: right;
+    clear: none !important;
+  }
+}
