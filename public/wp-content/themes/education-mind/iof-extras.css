@@ -115,6 +115,9 @@
   opacity: 0.6;
 }
 @media only screen and (max-width: 640px) {
+  .iof-related-items {
+    margin-right: 20px;
+  }
   .iof-related-post {
     width: 50%;
   }
