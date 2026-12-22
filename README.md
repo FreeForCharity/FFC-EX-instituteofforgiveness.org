@@ -2,10 +2,13 @@
 
 Single-page Next.js 16.0.7 website built with App Router for Free For Charity nonprofit organization.
 
-## Manage this site
+## How to edit this site
 
-The "Manage this site" link in the website footer points here. Anyone on the charity's team who
+The "How to edit this site" link in the website footer points here. Anyone on the charity's team who
 wants to change the website starts with this section.
+
+If you would rather ask someone to make the change for you, go straight to
+[Getting help](#getting-help). You do not need any technical knowledge to do that.
 
 ### Site owners: the charity's staff and board
 
