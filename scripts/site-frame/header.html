@@ -1,0 +1,103 @@
+<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+<header class="iof-header" role="banner">
+  <div class="iof-topbar">
+    <div class="iof-wrap">
+      <p class="iof-topbar-contact">
+        <a href="tel:+18049186195">(804) 918-6195</a>
+        <a href="mailto:info@instituteofforgiveness.org">info@instituteofforgiveness.org</a>
+        <span>3002 Hungary Spring Rd. Ste. 202, Henrico, VA 23228-2425</span>
+      </p>
+      {{social}}
+    </div>
+  </div>
+  <div class="iof-bar">
+    <div class="iof-wrap">
+      <a class="iof-logo" href="{{root}}index.html" rel="home">
+        <img
+          src="{{root}}_ffc-assets/iof/logo.png"
+          width="463"
+          height="142"
+          alt="Institute of Forgiveness home"
+        />
+      </a>
+      <a class="iof-btn iof-btn-solid iof-donate-small" href="{{root}}donate/index.html">Donate</a>
+      <button class="iof-menu-toggle" type="button" aria-expanded="false" aria-controls="iof-menu">
+        <span class="iof-burger" aria-hidden="true"></span>
+        <span class="screen-reader-text">Menu</span>
+      </button>
+      <nav id="iof-menu" class="iof-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="{{root}}index.html">Home</a></li>
+          <li><a href="{{root}}about/index.html">About</a></li>
+          <li class="iof-has-sub">
+            <a href="{{root}}contact/index.html">Contact</a>
+            <button
+              type="button"
+              class="iof-sub-toggle"
+              aria-expanded="false"
+              aria-controls="iof-sub-contact"
+            >
+              <span class="screen-reader-text">Show Contact submenu</span>
+            </button>
+            <ul id="iof-sub-contact">
+              <li><a href="https://stylesbysheba.booksy.com/">Schedule with Sheba</a></li>
+            </ul>
+          </li>
+          <li><a href="{{root}}calendar-2/index.html">Events</a></li>
+          <li class="iof-has-sub">
+            <a href="{{root}}shop/index.html">Shop</a>
+            <button
+              type="button"
+              class="iof-sub-toggle"
+              aria-expanded="false"
+              aria-controls="iof-sub-shop"
+            >
+              <span class="screen-reader-text">Show Shop submenu</span>
+            </button>
+            <ul id="iof-sub-shop">
+              <li><a href="{{root}}cart/index.html">Cart</a></li>
+              <li><a href="{{root}}checkout/index.html">Checkout</a></li>
+              <li><a href="{{root}}my-account/index.html">My account</a></li>
+              <li><a href="{{root}}refund_returns/index.html">Refund and Returns Policy</a></li>
+            </ul>
+          </li>
+          <li><a href="{{root}}blog/index.html">Blog</a></li>
+        </ul>
+        <div class="iof-nav-actions">
+          <a class="iof-btn iof-btn-line" href="{{root}}index.html#contact">Apply Now</a>
+          <a class="iof-btn iof-btn-solid" href="{{root}}donate/index.html">Donate</a>
+          <button
+            class="iof-search-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="iof-search"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m15.5 15.5 5 5" />
+            </svg>
+            <span class="screen-reader-text">Search</span>
+          </button>
+        </div>
+        <form
+          id="iof-search"
+          class="iof-search"
+          role="search"
+          method="get"
+          action="https://www.google.com/search"
+        >
+          <input type="hidden" name="as_sitesearch" value="instituteofforgiveness.org" />
+          <label class="screen-reader-text" for="iof-search-field">Search this site</label>
+          <input
+            id="iof-search-field"
+            type="search"
+            name="q"
+            placeholder="Search this site"
+            required
+          />
+          <button type="submit" class="iof-btn iof-btn-line">Search</button>
+        </form>
+      </nav>
+    </div>
+  </div>
+</header>
