@@ -2,7 +2,7 @@
 /**
  * Runs after ffc-wrap-policy-pages.mjs, for what is specific to this site.
  *
- * - Policy pages are wrapped in the home page, whose banner reads "Home" and
+ * - Policy pages are wrapped in the home page, which has no title banner and
  *   whose menu marks Home as the current page: show the page's own title.
  * - The not-found page is Next's, with a header that links to sections this
  *   site doesn't have: give it the site's own header, menu and footer. GitHub
@@ -15,13 +15,24 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { POLICY_ROUTES, WRAP_MARKER, wrapPolicyPage } from './ffc-wrap-policy-pages.mjs'
 
-const BANNER = /<h1 class="page-title">Home<\/h1>/
+const HOME_MAIN = /<main id="main" class="iof-home"[^>]*>/
+const HOME_MAIN_END = '</main><!-- #main -->'
 
+/** The inner pages' banner and content box, in place of the home page's sections. */
 export function setPageTitle(html, title) {
-  if (!BANNER.test(html)) throw new Error('home banner title not found')
+  if (!HOME_MAIN.test(html) || !html.includes(HOME_MAIN_END)) {
+    throw new Error('home page content region not found')
+  }
+  const banner =
+    '<div id="custom-header"><div class="container"><div class="custom-header-wrapper">' +
+    `<h1 class="page-title">${title}</h1></div></div></div>`
   return html
-    .replace(BANNER, () => `<h1 class="page-title">${title}</h1>`)
-    .replace(/ current-menu-item current_page_item/g, '')
+    .replace(
+      HOME_MAIN,
+      () =>
+        `<main id="main">${banner}<div id="content" class="site-content"><div class="container">`
+    )
+    .replace(HOME_MAIN_END, () => `</div></div>${HOME_MAIN_END}`)
     .replace(/ aria-current="page"/g, '')
 }
 
@@ -51,7 +62,7 @@ function main(outDir) {
     const file = join(outDir, route, 'index.html')
     if (!existsSync(file)) continue
     const html = readFileSync(file, 'utf8')
-    if (!html.includes(`id="${WRAP_MARKER}"`) || !BANNER.test(html)) continue
+    if (!html.includes(`id="${WRAP_MARKER}"`) || !HOME_MAIN.test(html)) continue
     const heading = /<h1[^>]*>([^<]+)<\/h1>/i.exec(html.slice(html.indexOf(WRAP_MARKER)))
     if (!heading) continue
     const titled = setPageTitle(html, heading[1].trim())
