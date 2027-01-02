@@ -12,12 +12,8 @@ If you would rather ask someone to make the change for you, go straight to
 
 ### Site owners: the charity's staff and board
 
-You decide what the site says. You do not need to know any code, and there are two ways to work:
-
-- **In your web browser, without AI:** follow [content/README.md](content/README.md) for the home
-  page's words, office hours and announcements.
-- **With an AI assistant:** describe a change in plain English, check the preview, and approve it.
-  The steps below set that up.
+You decide what the site says. You do not need to know any code. You describe a change in plain
+English to an AI assistant, check the preview, and approve it.
 
 1. **Get access.** Create a free GitHub account with two-factor sign-in turned on, then ask FFC
    to add you to this repository. Then
